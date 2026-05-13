@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support - FeathrTech | A Star Warranty App</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --ink: #0f1923;
+            --ink-mid: #1e2d3d;
+            --ink-soft: #344a5e;
+            --accent: #0ea5e9;
+            --accent-glow: rgba(14, 165, 233, 0.18);
+            --accent-pale: #e0f2fe;
+            --gold: #f59e0b;
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --border: #e2e8f0;
+            --text: #334155;
+            --text-muted: #64748b;
+            --green: #10b981;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--surface-2);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Animated background ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 50% at 15% 20%, rgba(14, 165, 233, 0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 60% at 85% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Header ── */
+        header {
+            background: var(--ink);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .header-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 100% at 90% 50%, rgba(14, 165, 233, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 80% at 5% 30%, rgba(16, 185, 129, 0.07) 0%, transparent 50%);
+        }
+
+        /* Grid lines decoration */
+        .header-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .header-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 52px 32px 44px;
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+        }
+
+        @media (max-width: 640px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 24px;
+                padding: 36px 20px 32px;
+            }
+        }
+
+        .header-logo-area {
+            flex-shrink: 0;
+        }
+
+        .logo-mark {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--accent) 0%, #0284c7 100%);
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 8px 32px rgba(14, 165, 233, 0.35);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .logo-mark svg {
+            width: 32px;
+            height: 32px;
+            color: white;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        header h1 {
+            font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 14px;
+        }
+
+        header h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        header p.sub {
+            font-size: 0.97rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.75;
+            max-width: 480px;
+            font-weight: 300;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 20px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 100px;
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            color: #6ee7b7;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(0.85);
+            }
+        }
+
+        /* ── Page ── */
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 32px 80px;
+        }
+
+        @media (max-width: 640px) {
+            .page {
+                padding: 32px 20px 60px;
+            }
+        }
+
+        /* ── Section label ── */
+        .label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ── Contact cards grid ── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 720px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 480px) and (max-width: 720px) {
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .contact-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 26px 24px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            animation: slideUp 0.5s ease both;
+        }
+
+        .contact-card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .contact-card:nth-child(2) {
+            animation-delay: 0.12s;
+        }
+
+        .contact-card:nth-child(3) {
+            animation-delay: 0.19s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.22s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 40px rgba(14, 165, 233, 0.12);
+        }
+
+        .contact-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .card-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .card-icon.blue {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        .card-icon.green {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .card-icon.amber {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .contact-card .card-type {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .contact-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .contact-card .value {
+            font-size: 0.9rem;
+            color: var(--text);
+            font-weight: 400;
+            line-height: 1.5;
+            word-break: break-all;
+        }
+
+        .contact-card .action {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .contact-card .action svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.2s;
+        }
+
+        .contact-card:hover .action svg {
+            transform: translateX(3px);
+        }
+
+        /* ── Address section ── */
+        .address-block {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 48px;
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+            animation: slideUp 0.5s 0.25s ease both;
+        }
+
+        @media (max-width: 600px) {
+            .address-block {
+                flex-direction: column;
+                gap: 20px;
+                padding: 24px;
+            }
+        }
+
+        .address-icon-wrap {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .address-icon-wrap svg {
+            width: 24px;
+            height: 24px;
+            color: #b45309;
+        }
+
+        .address-content h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .address-content p {
+            font-size: 0.93rem;
+            line-height: 1.75;
+            color: var(--text);
+        }
+
+        .address-content .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 7px 14px;
+            border: 1.5px solid var(--accent);
+            border-radius: 100px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .address-content .map-link:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .address-content .map-link svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        /* ── FAQ ── */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 48px;
+            animation: slideUp 0.5s 0.3s ease both;
+        }
+
+        details {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        details[open] {
+            border-color: var(--accent);
+        }
+
+        details summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 22px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--ink);
+            list-style: none;
+            gap: 12px;
+            user-select: none;
+        }
+
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details summary .chevron {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, border-color 0.2s;
+            color: var(--text-muted);
+        }
+
+        details[open] summary .chevron {
+            transform: rotate(180deg);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        details summary .chevron svg {
+            width: 11px;
+            height: 11px;
+        }
+
+        .faq-body {
+            padding: 0 22px 18px;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        /* ── Hours card ── */
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 48px;
+            animation: slideUp 0.5s 0.35s ease both;
+        }
+
+        @media (max-width: 500px) {
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hours-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .hours-card .day-range {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .hours-card .time {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+        }
+
+        .hours-card .time.closed {
+            color: var(--text-muted);
+        }
+
+        .hours-card .note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ── App store badges ── */
+        .store-section {
+            background: var(--ink);
+            border-radius: 20px;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            margin-bottom: 48px;
+            animation: slideUp 0.5s 0.4s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .store-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 100% at 80% 50%, rgba(14, 165, 233, 0.15) 0%, transparent 65%);
+        }
+
+        @media (max-width: 600px) {
+            .store-section {
+                flex-direction: column;
+                gap: 18px;
+                padding: 24px;
+            }
+        }
+
+        .store-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .store-text h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        .store-text p {
+            font-size: 0.87rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+        }
+
+        .store-badges {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .badge-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 10px 18px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .badge-btn:hover {
+            background: rgba(14, 165, 233, 0.25);
+            border-color: var(--accent);
+        }
+
+        .badge-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: var(--ink);
+            color: rgba(255, 255, 255, 0.4);
+            text-align: center;
+            padding: 24px 32px;
+            font-size: 0.8rem;
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer span {
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════ HEADER ═══════ -->
+    <header>
+        <div class="header-bg"></div>
+        <div class="header-grid"></div>
+        <div class="header-inner">
+            <div class="header-logo-area">
+                <div class="logo-mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                </div>
+            </div>
+            <div class="header-text">
+                <div class="eyebrow">FeathrTech · A Star Warranty App</div>
+                <h1>Support <em>Centre</em></h1>
+                <p class="sub">Need help with the A Star Warranty App? Our team is here for you. Reach out through any
+                    channel below.</p>
+                <div class="status-badge">
+                    <div class="status-dot"></div>
+                    Support Available - Mon to Sat, 10 AM – 6 PM IST
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════ PAGE ═══════ -->
+    <div class="page">
+
+        <!-- Contact Channels -->
+        <div class="label">Get in Touch</div>
+        <div class="contact-grid">
+
+            <!-- Email -->
+            <a class="contact-card" href="mailto:info@feathrtech.com">
+                <div class="card-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="card-type">Email Support</div>
+                    <h3>Send us an email</h3>
+                    <div class="value">info@feathrtech.com</div>
+                </div>
+                <div class="action">
+                    Email us
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </div>
+            </a>
+
+            <!-- Phone -->
+            <a class="contact-card" href="tel:+918826689824">
+                <div class="card-icon green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.16h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.76a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="card-type">Phone / WhatsApp</div>
+                    <h3>Call or message us</h3>
+                    <div class="value">+91 88266 89824</div>
+                </div>
+                <div class="action">
+                    Call now
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </div>
+            </a>
+
+            <!-- WhatsApp -->
+            <a class="contact-card" href="https://wa.me/918826689824" target="_blank" rel="noopener">
+                <div class="card-icon amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="card-type">WhatsApp</div>
+                    <h3>Chat on WhatsApp</h3>
+                    <div class="value">+91 88266 89824</div>
+                </div>
+                <div class="action">
+                    Open chat
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Address -->
+        <div class="label">Our Office</div>
+        <div class="address-block">
+            <div class="address-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg>
+            </div>
+            <div class="address-content">
+                <h3>FeathrTech - Registered Office</h3>
+                <p>C–20/1A/3, C Block, Phase 2<br />Industrial Area, Sector 62<br />Noida, Uttar Pradesh -
+                    201309<br />India</p>
+                <a class="map-link"
+                    href="https://maps.google.com/?q=C-20/1A/3,+C+Block,+Phase+2,+Industrial+Area,+Sector+62,+Noida,+Uttar+Pradesh+201309"
+                    target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                    </svg>
+                    Open in Maps
+                </a>
+            </div>
+        </div>
+
+        <!-- Support Hours -->
+        <div class="label">Support Hours</div>
+        <div class="hours-grid">
+            <div class="hours-card">
+                <div class="day-range">Monday – Friday</div>
+                <div class="time">10:00 AM – 6:00 PM</div>
+                <div class="note">IST · General queries & app support</div>
+            </div>
+            <div class="hours-card">
+                <div class="day-range">Saturday</div>
+                <div class="time">10:00 AM – 2:00 PM</div>
+                <div class="note">IST · Limited availability</div>
+            </div>
+            <div class="hours-card">
+                <div class="day-range">Sunday & Public Holidays</div>
+                <div class="time closed">Closed</div>
+                <div class="note">Emails responded next working day</div>
+            </div>
+            <div class="hours-card">
+                <div class="day-range">Response Time</div>
+                <div class="time" style="font-size:1rem;">Within 24 hrs</div>
+                <div class="note">For all email and WhatsApp queries</div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="label">Frequently Asked Questions</div>
+        <div class="faq-list">
+
+            <details>
+                <summary>
+                    How do I register my product warranty on the app?
+                    <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg></div>
+                </summary>
+                <div class="faq-body">
+                    Log in with your registered mobile number (OTP will be sent via SMS). Once authenticated, tap
+                    "Register Warranty", allow camera access when prompted, and scan the QR code or barcode on your A
+                    Star product. Your GPS location will be recorded automatically for service mapping. Submit the form
+                    to complete registration.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    Why does the app ask for my location?
+                    <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg></div>
+                </summary>
+                <div class="faq-body">
+                    Location access is required only at the moment of warranty registration. It is used to verify the
+                    physical location of product installation or sale, which helps us route service teams accurately and
+                    prevent fraudulent claims. We do not track your location continuously or in the background.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    I did not receive the OTP. What should I do?
+                    <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg></div>
+                </summary>
+                <div class="faq-body">
+                    Check that your mobile number is entered correctly and your network signal is stable. Wait 60   
+                    seconds and tap "Resend OTP". If the issue persists, contact us at
+                    <strong>info@feathrtech.com</strong> or call <strong>+91 88266 89824</strong>.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    How do I request deletion of my account or data?
+                    <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg></div>
+                </summary>
+                <div class="faq-body">
+                    Send an email to <strong>info@feathrtech.com</strong> with the subject line "Account Deletion
+                    Request" and include your registered mobile number. We will process your request within 30 calendar
+                    days and confirm deletion by email.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    The QR code is not scanning. How do I fix it?
+                    <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg></div>
+                </summary>
+                <div class="faq-body">
+                    Ensure camera permission is granted in your phone settings. Hold the camera steady about 15–20 cm
+                    from the code in good lighting. Clean your camera lens if needed. If the code is damaged, contact
+                    your A Star dealer for a replacement label or enter the serial number manually if the option is
+                    available.
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    Who developed the A Star Warranty App?
+                    <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg></div>
+                </summary>
+                <div class="faq-body">
+                    The A Star Warranty App was designed and developed by <strong>FeathrTech</strong>, based in Sector
+                    62, Noida. FeathrTech is the technology partner for A Star Green Energy Limited's digital warranty
+                    and service infrastructure. For technical issues, contact us at
+                    <strong>info@feathrtech.com</strong>.
+                </div>
+            </details>
+
+        </div>
+
+        <!-- App download -->
+        <!-- <div class="label">Download the App</div>
+        <div class="store-section">
+            <div class="store-text">
+                <h3>A Star Warranty App</h3>
+                <p>Available on Android and iOS. Register warranties, scan QR codes, and manage your A Star products on
+                    the go.</p>
+            </div>
+            <div class="store-badges">
+                <a class="badge-btn" href="#" title="Coming soon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.42c1.39.07 2.35.77 3.16.8 1.21-.25 2.37-1 3.72-.84 1.58.19 2.76.89 3.54 2.1-3.28 1.96-2.72 5.96.35 7.34-.7 1.79-1.58 3.54-2.77 4.46zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+                    </svg>
+                    App Store
+                </a>
+                <a class="badge-btn" href="#" title="Coming soon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M3.18 23.76a2 2 0 0 0 2.76.74l9.47-5.44-2.38-2.37-9.85 7.07zm17.14-11.08L17.7 11.1 4.33.59A2 2 0 0 0 1.5 2.24l9.98 10.02-9.98 9.98a2 2 0 0 0 2.83.13L17.7 13.4l2.62-1.5a2.003 2.003 0 0 0 0-3.46l-.01.24zM3.18.24C2.4.65 1.88 1.45 1.88 2.36v19.29c0 .91.52 1.71 1.3 2.12L15.05 12 3.18.24z" />
+                    </svg>
+                    Play Store
+                </a>
+            </div>
+        </div> -->
+
+    </div>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer>
+        <p>
+            <span>FeathrTech</span> &nbsp;·&nbsp;
+            C–20/1A/3, C Block, Phase 2, Industrial Area, Sector 62, Noida, UP 201309 &nbsp;·&nbsp;
+            <a href="tel:+918826689824">+91 88266 89824</a> &nbsp;·&nbsp;
+            <a href="mailto:info@feathrtech.com">info@feathrtech.com</a>
+        </p>
+        <p style="margin-top:6px;">
+            Technology partner for <span>A Star Green Energy Limited</span> Warranty App &nbsp;·&nbsp;
+            <a href="index.html">Privacy Policy</a>
+        </p>
+    </footer>
+
+</body>
+
+</html>
